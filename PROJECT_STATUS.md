@@ -1,3 +1,19 @@
+# Revised Phase 1 · Fujairah City
+
+16 December 2026 · feature/fujairah-city-annotation · Awaiting review
+
+Checkpoint checkpoint/waterfront-f841359 preserves the unmerged waterfront implementation at f841359. This stacked branch adds a separate city atlas and leaves the prior source, notebooks and data available. The sections below are historical records.
+
+- Verified 229 ordered references and identical tags for version 14. The OSM place polygon covers 65.054 km². It intersects 0.801 km² of the former rectangle.
+- Produced ten landscape reference and thematic maps, five portraits, 20 GeoJSON layers with corresponding CSV inventories, the measurement summary and a standalone viewer.
+- Counted 3,951 clipped road ways, 8,584 segments, 639.824 km, 2,902 building features, 175 parking areas and 226 parking aisles. There are 44 tagged rings and 3 separate mini-roundabouts, 2,976 inferred T nodes, 552 four-arm nodes, 60 signal nodes and 375 crossing nodes.
+- The roadside review rule returns 147, 312 and 485 points at 10, 25 and 50 m. The broader screen returns 606, 832 and 1,090. These are spatial hypotheses only.
+- Local run from cache took 11.31 seconds, including 2.96 seconds for analysis. Peak process RSS was 418.6 MiB. All 18 tests passed. The Chromium check exercised 27 layer controls, presets, selection, zoom and thresholds. Hosted Colab execution remains unverified.
+- Study coverage, data gaps and sources are in [GEOSPATIAL_METHODOLOGY.md](GEOSPATIAL_METHODOLOGY.md). Location labels alone do not prove district inclusion. Some port and coastal land falls outside the place polygon.
+- Next decision is owner review. No merge, 3D regeneration, traffic simulation, infrastructure optimisation or DNN work is authorised by this documentation.
+
+---
+
 # UrbanFlow AI · Project status
 
 Updated 16 December 2026 · Branch `feature/osm-annotation` · Awaiting owner approval

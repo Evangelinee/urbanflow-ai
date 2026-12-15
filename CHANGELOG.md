@@ -1,3 +1,11 @@
+# Revised Phase 1 · 2026-12-16 · Proposed
+
+- Checkpointed the old waterfront branch. Added validated Fujairah City way 872858707 version 14, a tiled API retrieval log and a portable input snapshot.
+- Added city-scale clipping, multipolygon handling, road lengths, shared-node geometry checks, parking screening at three distances, an offline interactive viewer and portrait exports.
+- Added city tests, Colab workflow and methodology. The original waterfront and architectural commands remain available.
+
+---
+
 # Changelog
 
 ## 2026-12-16 · Phase 1 · Proposed on feature/osm-annotation
