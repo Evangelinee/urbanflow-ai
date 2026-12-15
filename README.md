@@ -1,3 +1,35 @@
+# UrbanFlow AI · Fujairah waterfront
+
+## Phase 1 · Geospatial annotation
+
+Open [Fujairah_Annotation.ipynb](Fujairah_Annotation.ipynb) in Colab for the 2D atlas. The older UrbanFlow_AI.ipynb below runs the architectural pipeline. The two notebooks have different jobs.
+
+### Run locally
+
+With Python 3.12, Cairo and DejaVu fonts on Linux, run from the repository root.
+
+    python -m pip install -r annotation/requirements.txt
+    python -m unittest -v
+    python -m annotation.atlas
+    python -m annotation.validate
+
+Open output/annotation/Fujairah_Interactive.html in a browser. The HTML contains the geographic layers and reference image. No server or API token is required. Switch between OSM and Combined, pan, zoom and click a feature for IDs, source tags or the candidate distance. The map scale follows zoom. The output directory also holds six PNG plates, summary.json and the ten files in geojson/. Regenerate the self-contained notebook with python -m annotation.notebook after changing inputs or code. Runtime products stay out of Git.
+
+### Follow one feature through the code
+
+1. The original data/fujairah.json records road lines, building outlines and the coast. The new annotation/supplement.json restores the node IDs needed to tell a real connection from a simple crossing on the screen. It also restores names, junction tags and parking polygons. A separate 16 December 2026 response to the [same OSM API request](https://api.openstreetmap.org/api/0.6/map?bbox=56.345,25.115,56.37,25.14) exactly matched the saved JSON after applying extract.py. The original temporary XML remains unavailable. The matched supplement is sufficient to reproduce these results. Running python -m annotation.supplement PATH_TO_XML is optional and rejects changed baseline data.
+2. annotation/layers.py reuses geometry.py. The map centre is 56.3561° E, 25.1305° N. In UTM 40N the rectangle spans ±550 m east-west and ±640 m north-south. It contains 879,681 m² of land and 528,319 m² of water. The clipped shoreline totals 3,161 m, including harbour structures. The saved GeoJSON uses WGS84 longitude then latitude. boundary.geojson represents the project cut, not a city boundary.
+3. A road way is one OSM line, sometimes only part of a street. Line counts are 29 trunk, six trunk_link, zero primary, four secondary, 11 tertiary, 64 residential, 76 service and seven unclassified. The visual road buffers touch two more ways. The project covers parts of Corniche Road, Al Gurfa Road, Al Nakheel Road, Al Muntazah Road and King Fayssal Road. The saved suburb label points for Ghalala, Owaid and Al Gurfaa are respectively 71 m, 217 m and 1,048 m outside the rectangle. These points do not delimit neighbourhoods. No neighbourhood polygons verified full or partial inclusion. Dibba, inland Fujairah and the rest of the emirate lie outside this waterfront study.
+4. Roads carrying junction=roundabout are joined into two rings. A T node must connect three distinct immediate neighbours, with a through angle of at least 150° and the other two angles in 55°–125°. Roundabout nodes are excluded. Curved streets, divided roads and short segments can change classification. This counts nodes individually.
+5. For each inferred T, measure straight-line distance to the nearest closed amenity=parking way inside the tile. Red means at most 25 m, an exploratory threshold. Each candidate retains the parking ID, node ID and distance. A proximity hit does not imply access, curb parking, a safety issue or illegal behaviour. Parking relations, untagged spaces and occupancy are outside this analysis.
+6. annotation/atlas.py renders precise SVG paths as PNGs using CairoSVG. The first sheet retains the original OSM Standard colours inside a dark frame. The five thematic sheets use a dark palette. The fixed annotation/osm_standard.png is a cropped and aligned zoom-17 OSM Standard view, not part of the old video. It is included to avoid repeat tile requests. Its raster alignment is approximate. Spatial calculations always use the vector data.
+
+Map data and Standard cartography © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). OSM data and derived geographic databases are available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Retain attribution on shared maps. See [PROJECT_STATUS.md](PROJECT_STATUS.md) and [CHANGELOG.md](CHANGELOG.md).
+
+---
+
+## Earlier architectural miniature documentation
+
 # UrbanFlow AI · Fujairah at dusk
 
 Phase 1 builds an architectural miniature from mapped features. The default output is a review set of three independently rendered Full HD PNGs. It does not generate a movie on first run. No image generation models, traffic engines or neural networks are involved.
