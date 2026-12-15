@@ -100,7 +100,7 @@ for key,hexcode in palette.items():
         noise.inputs['Detail'].default_value=3
         bump=tree.nodes.new('ShaderNodeBump')
         bump.inputs['Strength'].default_value=.28
-        bump.inputs['Distance'].default_value={'water':.003,'roads':.00009,'walk':.0003}.get(key,.016)
+        bump.inputs['Distance'].default_value={'water':.012,'roads':.00009,'walk':.0003}.get(key,.016)
         tree.links.new(noise.outputs['Fac'],bump.inputs['Height'])
         tree.links.new(bump.outputs[0],inp['Normal'])
     if key in ('roads','walk','paint','ochre','ground'):
@@ -130,7 +130,31 @@ for key,hexcode in palette.items():
         tree.links.new(mask.outputs[0],inp['Emission Strength'])
     if key=='water':
         inp['Emission Color'].default_value=(.007,.055,.079,1)
-        inp['Emission Strength'].default_value=.32
+        # Long, broken dusk highlights. Surface normals modulate a reflected sky band.
+        reflection=tree.nodes.new('ShaderNodeVectorMath')
+        reflection.operation='REFLECT'
+        incoming=tree.nodes.new('ShaderNodeNewGeometry')
+        tree.links.new(incoming.outputs['Incoming'],reflection.inputs[0])
+        tree.links.new(bump.outputs[0],reflection.inputs[1])
+        axis=tree.nodes.new('ShaderNodeSeparateXYZ')
+        tree.links.new(reflection.outputs[0],axis.inputs[0])
+        band=tree.nodes.new('ShaderNodeMapRange')
+        band.inputs[1].default_value=-.62
+        band.inputs[2].default_value=.12
+        tree.links.new(axis.outputs['Y'],band.inputs[0])
+        dusk=tree.nodes.new('ShaderNodeValToRGB')
+        ramp=dusk.color_ramp
+        ramp.elements[0].color=(.013,.049,.094,1)
+        ramp.elements[1].color=(.009,.042,.086,1)
+        ramp.elements.new(.32).color=(.028,.17,.27,1)
+        ramp.elements.new(.43).color=(.28,.33,.37,1)
+        ramp.elements.new(.48).color=(.93,.57,.30,1)
+        ramp.elements.new(.53).color=(.16,.30,.35,1)
+        ramp.elements.new(.64).color=(.028,.15,.21,1)
+        tree.links.new(band.outputs[0],dusk.inputs[0])
+        tree.links.new(dusk.outputs[0],inp['Emission Color'])
+        inp['Emission Strength'].default_value=.52
+
         mat.cycles.emission_sampling='NONE'
     materials[key]=mat
 
@@ -143,6 +167,8 @@ for name,(verts,faces) in data.pop('layers').items():
     mesh=bpy.data.meshes.new(name)
     mesh.from_pydata([(x*.01,y*.01,z*.01) for x,y,z in verts],[],faces)
     mesh.update()
+    if name=='ridge':
+        for face in mesh.polygons:face.use_smooth=True
     mesh.materials.append(materials[name])
     link(name,mesh)
 bpy.ops.mesh.primitive_plane_add(size=400,location=(0,0,-.66))
@@ -178,12 +204,22 @@ for f in range(1,151):
     cam.data.lens=a[3]*(1-t)+b[3]*t
     for prop in ('location','rotation_euler'):cam.keyframe_insert(data_path=prop,frame=f)
     cam.data.keyframe_insert(data_path='lens',frame=f)
-stats=dict(objects=len(scene.objects),meshes=len(bpy.data.meshes),
-    vertices=sum(len(m.vertices) for m in bpy.data.meshes),
-    triangles=sum(sum(len(p.vertices)-2 for p in m.polygons) for m in bpy.data.meshes))
-stats['instanced_triangles']=stats['triangles']+sum((m.users-1)*sum(len(p.vertices)-2 for p in m.polygons) for m in shared.values())
-for f in json.loads((directory/'pending.json').read_text()):
-    scene.frame_set(f)
+def metrics():
+    tri={m:sum(len(p.vertices)-2 for p in m.polygons) for m in bpy.data.meshes}
+    return dict(objects=len(scene.objects),meshes=len(tri),
+                vertices=sum(len(m.vertices) for m in tri),triangles=sum(tri.values()),
+                instanced_triangles=sum(tri[m]*m.users for m in tri))
+
+stats=metrics()
+installed=False
+for f in sorted(json.loads((directory/'pending.json').read_text())):
+    camera_frame=1+round((f-1)*149/59) if data.get("fps")==12 else f
+    if camera_frame>=110 and not installed:
+        from closeup import install
+        install(scene,materials,shared)
+        installed=True
+        stats=metrics()
+    scene.frame_set(camera_frame)
     tmp=directory/'working.png'
     scene.render.filepath=str(tmp)
     start=time.monotonic()
