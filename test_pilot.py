@@ -31,3 +31,18 @@ class PilotTests(unittest.TestCase):
                         self.assertEqual(['way',v,'to'] in members,tags['restriction'].startswith('only_'))
         # The bypass and surface routes share the outer split and merge nodes.
         self.assertEqual(tunnel & surface,{7014133860,7014133861,4929607838,9956678671})
+
+    def test_scenarios(self):
+        from pilot.scenarios import PATHS, LEVELS, events
+        self.assertEqual(len(PATHS),9)
+        sizes=[len(list(events(17,f))) for f in LEVELS.values()]
+        self.assertTrue(sizes[0]<sizes[1]<sizes[2])
+        self.assertEqual(list(events(17,1)),list(events(17,1)))
+        _,ways,relations=load()
+        for path in PATHS.values():
+            for a,b in zip(path,path[1:]):
+                via=ways[a][2][-1]
+                self.assertEqual(via,ways[b][2][0])
+                for _,tags,members in relations.values():
+                    if tags.get('type')=='restriction' and ['way',a,'from'] in members and ['node',via,'via'] in members:
+                        self.assertEqual(['way',b,'to'] in members,tags['restriction'].startswith('only_'))

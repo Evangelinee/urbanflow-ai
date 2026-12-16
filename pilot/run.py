@@ -32,17 +32,18 @@ def write(root, name):
     ET.ElementTree(root).write(OUT/name, encoding='utf-8')
 
 
-def build():
+def build(paths=ROUTES):
     OUT.mkdir(parents=True,exist_ok=True)
     nodes, ways, rels = load()
     allowed = {(w,a,b) for w,_,a,b,*_ in edges()}
-    counts = Counter(j for path in ROUTES.values() for w in path for j in ways[w][2])
+    counts = Counter(j for w in {i for p in paths.values() for i in p} for j in ways[w][2])
     points = ET.Element('nodes')
     roads = ET.Element('edges')
     links = ET.Element('connections')
     signals = {}
     routes = {}
-    for name,path in ROUTES.items():
+    seen, turns = set(), set()
+    for name,path in paths.items():
         route = routes[name] = []
         prev = None
         for w in path:
@@ -55,17 +56,25 @@ def build():
                 if light or counts[j]>1 or k in (0,len(ids)-1):
                     cuts.append(k)
                     if light:
-                        signals[str(j)] = name
+                        signals.setdefault(str(j), name)
             for a,b in zip(cuts,cuts[1:]):
                 assert all((w,u,v) in allowed for u,v in zip(ids[a:b],ids[a+1:b+1]))
                 eid = f'{w}_{a}'
                 route.append(eid)
+                if eid in seen: continue
+                seen.add(eid)
                 shape = ' '.join('%f,%f'%local(*nodes[j][2:]) for j in ids[a:b+1])
                 ET.SubElement(roads,'edge',id=eid,to=str(ids[b]),shape=shape,
-                              numLanes=tags['lanes'],speed=str(float(tags.get('maxspeed',80 if name.startswith('tunnel') else 50))/3.6),
+                              spreadType="center" if w==810250206 and "right_S" in paths else "right",
+                              numLanes=tags.get('lanes','1'),speed=str(float(tags.get('maxspeed',20 if tags['highway']=='service' else 80 if name.startswith('tunnel') else 50))/3.6),
                               **{'from':str(ids[a])})
         for u,v in zip(route,route[1:]):
+            if (u,v) in turns: continue
+            turns.add((u,v))
             ET.SubElement(links,'connection',to=v,**{'from':u})
+    if "mall" in routes:
+        # End the mall trip before SUMO can infer an unmodelled exit.
+        ET.SubElement(links,"delete",**{"from":routes["mall"][-1],"to":"195318970_13"})
     assert len(signals)==4
     for j in sorted({e.get(key) for e in roads for key in ('from','to')}):
         x,y=local(*nodes[int(j)][2:])
@@ -78,7 +87,7 @@ def build():
     net=ET.parse(OUT/'mall.net.xml').getroot()
     assert {t.get('id') for t in net.findall('tlLogic')}==set(signals)
     actual={(c.get('from'),c.get('to')) for c in net.findall('connection') if not c.get('from').startswith(':')}
-    assert actual=={(c.get('from'),c.get('to')) for c in links}
+    assert actual=={(c.get('from'),c.get('to')) for c in links.findall('connection')}
     for tl in net.findall('tlLogic'):
         size=len(tl.find('phase').get('state'))
         tl[:]=[]
