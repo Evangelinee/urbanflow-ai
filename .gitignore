@@ -2,3 +2,9 @@ __pycache__/
 output/
 *.blend*
 .ipynb_checkpoints/
+
+# Reproducible city outputs and temporary XML tiles
+outputs/
+data/raw/fujairah/tile_*.osm
+data/raw/fujairah/*.part
+data/annotations/fujairah/

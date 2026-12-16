@@ -1,3 +1,30 @@
+# UrbanFlow AI · Fujairah City atlas
+
+**Revised Phase 1** uses [way 872858707](https://www.openstreetmap.org/way/872858707), the OSM settlement polygon tagged place=city. Area 65.054 km². No administrative limits are implied. The former waterfront renderer and atlas are preserved below.
+
+- [Reproduction notebook](Fujairah_City.ipynb) · [Method and limitations](GEOSPATIAL_METHODOLOGY.md) · [Project status](PROJECT_STATUS.md)
+- [City boundary](data/boundaries/fujairah/city.geojson) · [Collection request log](data/raw/fujairah/manifest.json) · [Settings](city/config.json)
+
+### Run locally
+
+Use Python 3.12 on Linux with libcairo2 and fonts-dejavu-core. From the repository root run
+
+    python -m pip install -r annotation/requirements.txt
+    python -m city.extent
+    python -m unittest -v
+    python -m city.run
+    python -m city.validate
+
+Use the default configuration for the published regression counts and graphic captions. The existing annotation requirements include pyproj, Shapely, Pillow and CairoSVG. Geometry calculations use the embedded UTM 40N projection. The cached inputs are sufficient. Do not refresh for historical reproduction.
+
+Open outputs/interactive/Fujairah_City.html locally. Try the OSM preset, switch to Combined and choose 10, 25 or 50 metres. Click a site to inspect the IDs and measured proximity. The red subset omits nodes inside or touching parking polygons and service-only junctions. These sites require field investigation. No recorded conflict is implied.
+
+Generated maps go in outputs/maps and portrait graphics in outputs/screenshots. The GeoJSON and inventory folders are outputs/geojson and outputs/statistics. Generated candidate data is copied to data/annotations/fujairah. Metro-scale map files remain outside Git. The bundled study snapshot is data/processed/fujairah/osm.json.xz. The earlier atlas remains available with python -m annotation.atlas or the waterfront setting in city/config.json. Its separate output/annotation directory is untouched.
+
+Data and Standard map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.
+
+---
+
 # UrbanFlow AI · Fujairah waterfront
 
 ## Phase 1 · Geospatial annotation

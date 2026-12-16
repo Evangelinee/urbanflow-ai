@@ -1,0 +1,92 @@
+{
+  "14.xml": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/872858707/14",
+    "utc": "2026-12-15T22:15:09.302396+00:00",
+    "sha256": "2cd432e4d7431ba0e98753ff94c4d609e63e8c9cddf02ff2aabdba71fc40030e"
+  },
+  "full.xml": {
+    "url": "https://api.openstreetmap.org/api/0.6/way/872858707/full",
+    "utc": "2026-12-15T22:15:09.462147+00:00",
+    "sha256": "9833174bc40ff8ee44e563a5b177387a11a295e90a1b37d675c1e387aa520603"
+  },
+  "tile_00.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.274596,25.096297,56.301157,25.122720",
+    "utc": "2026-12-15T22:15:57.117506+00:00",
+    "sha256": "5c5337e0a860e33722455a317d751ab74b0814524116b2a9ae56f3e8ee4d32f2"
+  },
+  "tile_10.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.301157,25.096297,56.327719,25.122720",
+    "utc": "2026-12-15T22:16:00.969455+00:00",
+    "sha256": "a9b5d83e0e199618c3326b65c681c2af733fdf9cfb2409edf030ebb4d5052bea"
+  },
+  "tile_20.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.327719,25.096297,56.354280,25.122720",
+    "utc": "2026-12-15T22:16:05.921388+00:00",
+    "sha256": "6c2d3d78f190bb3f0bd326fce75e10467a88f74b4c491c98f6d8531d6e4c6969"
+  },
+  "tile_30.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.354280,25.096297,56.380842,25.122720",
+    "utc": "2026-12-15T22:16:10.033333+00:00",
+    "sha256": "eeb5f7552032ec4200a31e4230b0e741f1555b8662e33e68c256fe0714b7913c"
+  },
+  "tile_01.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.274596,25.122720,56.301157,25.149142",
+    "utc": "2026-12-15T22:16:14.909267+00:00",
+    "sha256": "687b48ac599a8e37b731eb70045a7691edc789fc162f093c36ddbe704b0c50c8"
+  },
+  "tile_11.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.301157,25.122720,56.327719,25.149142",
+    "utc": "2026-12-15T22:16:19.329208+00:00",
+    "sha256": "09f243cbbf3e8bcaa6a454fed9260b314a859fee5ef781c243c84d49e71d729b"
+  },
+  "tile_21.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.327719,25.122720,56.354280,25.149142",
+    "utc": "2026-12-15T22:16:23.905147+00:00",
+    "sha256": "8bfb1c0dd3a37e8c7e0130a39d15bc6872a20e4d56b473f801d55d260f4dec1e"
+  },
+  "tile_31.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.354280,25.122720,56.380842,25.149142",
+    "utc": "2026-12-15T22:16:29.877068+00:00",
+    "sha256": "8f848ccdbb7b0124022de1b57955c06780b8c0535a0109bb0656dc1d271b18d2"
+  },
+  "tile_02.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.274596,25.149142,56.301157,25.175565",
+    "utc": "2026-12-15T22:16:33.941015+00:00",
+    "sha256": "c535be88a183af4b1c1e5a7f23b38743236a5207b4376438e7b5117196322fa3"
+  },
+  "tile_12.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.301157,25.149142,56.327719,25.175565",
+    "utc": "2026-12-15T22:16:37.892966+00:00",
+    "sha256": "44e03dad0afda8269137f1e1d0bb9297542ca6e18a92c0ac997efecd6f3d57b6"
+  },
+  "tile_22.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.327719,25.149142,56.354280,25.175565",
+    "utc": "2026-12-15T22:16:42.104910+00:00",
+    "sha256": "c13743b5afd8a9a51007b16504dfe4d089535795b71015eb085920a5cd3c0070"
+  },
+  "tile_32.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.354280,25.149142,56.380842,25.175565",
+    "utc": "2026-12-15T22:16:46.184856+00:00",
+    "sha256": "4b7577c6ac8dd27b3bfad37d98b7e3699a3496d84f49d9068693ae26bb7a1c9f"
+  },
+  "tile_03.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.274596,25.175565,56.301157,25.201988",
+    "utc": "2026-12-15T22:16:50.636797+00:00",
+    "sha256": "b86fc74df14abbcf1544c261fc5890aeed85010831d077ef84407e720c1acacc"
+  },
+  "tile_13.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.301157,25.175565,56.327719,25.201988",
+    "utc": "2026-12-15T22:16:54.448747+00:00",
+    "sha256": "484c4a12bca8609d1956d240643a320634d7be81b4bbbc9b066ae2de68d3acb1"
+  },
+  "tile_23.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.327719,25.175565,56.354280,25.201988",
+    "utc": "2026-12-15T22:16:58.868689+00:00",
+    "sha256": "20d461b204b217fbba979a71496db25a4c7fb65d9ab230d2836ea13d9c17fd74"
+  },
+  "tile_33.osm": {
+    "url": "https://api.openstreetmap.org/api/0.6/map?bbox=56.354280,25.175565,56.380842,25.201988",
+    "utc": "2026-12-15T22:17:02.652639+00:00",
+    "sha256": "98ea4b074305b5ea5f9b709f9aaeea9c8a7fb1d4549ec49c1c538605a08fde29"
+  }
+}
