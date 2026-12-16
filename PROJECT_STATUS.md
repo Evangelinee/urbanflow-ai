@@ -1,3 +1,5 @@
+# Phase 4 · 90 paired runs complete. Two off-site SUMO flags retained for review. Historical notes follow.
+
 ## Phase 3B · Awaiting review
 
 Phase 3A merged via #6. Nine SUMO runs completed 10,706 synthetic trips. 25 local tests passed. Visualization and queue comparison are ready. Field observations and parking scenarios remain pending.

@@ -1,5 +1,7 @@
+# Phase 4 · Added paired lane occupancy experiments and collision flags.
+
 # Revised Phase 1 · 2026-12-16 · Proposed
-n## Phase 2 · Added directed road CSV export and access and direction tests.
+## Phase 2 · Added directed road CSV export and access and direction tests.
 ## Phase 3B · Added slip roads, mall access, multi-level demand, queue statistics and animated SUMO playback.
 
 ## Phase 3 · Added Fujairah Mall SUMO baseline, three-seed metrics, replay and tests.
