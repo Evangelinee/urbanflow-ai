@@ -1,4 +1,6 @@
 # Revised Phase 1 · 2026-12-16 · Proposed
+n## Phase 2 · Added directed road CSV export and access and direction tests.
+
 
 - Checkpointed the old waterfront branch. Added validated Fujairah City way 872858707 version 14, a tiled API retrieval log and a portable input snapshot.
 - Added city-scale clipping, multipolygon handling, road lengths, shared-node geometry checks, parking screening at three distances, an offline interactive viewer and portrait exports.

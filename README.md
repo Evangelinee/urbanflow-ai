@@ -1,3 +1,7 @@
+## Phase 2 · Road network
+
+Install annotation/requirements.txt and run `python -m city.network` from the repository root. Each row in outputs/network/edges.csv describes one direction between consecutive OSM points. Two-way streets appear twice. Match to_id to from_id to follow connected edges. Coordinates are WGS84 and length uses local metres. Only whole segments inside the city are retained, so boundary crossings can leave gaps. The export filters explicit private or prohibited access and skips unknown one-way values. It omits turn restrictions, conditional rules and demand. Use for inspection only. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+
 # UrbanFlow AI · Fujairah City atlas
 
 **Revised Phase 1** uses [way 872858707](https://www.openstreetmap.org/way/872858707), the OSM settlement polygon tagged place=city. Area 65.054 km². No administrative limits are implied. The former waterfront renderer and atlas are preserved below.
