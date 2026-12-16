@@ -1,6 +1,6 @@
 # Phase 2 · Directed road network
 
-Phase 1 merged via #4 and #3. Original #1 notes archived under docs. Phase 2 starts with 21,708 nodes and 35,658 directed edges. Pending checks include turn restrictions, access conditions and connectivity. Earlier reports below are historical.
+Phase 1 merged. Phase 2 static network audited on feature/road-network. 21,708 nodes, 35,658 directed edges, 45,816 transitions and 22 undirected components. 148 of 165 regional restrictions matched. See README for exclusions. Review before merging or simulating. Earlier reports below are historical.
 
 # Revised Phase 1 · Fujairah City
 

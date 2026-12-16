@@ -1,2 +1,3 @@
 -r ../requirements.txt
 CairoSVG==2.8.2
+networkx==3.4.2

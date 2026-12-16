@@ -1,3 +1,11 @@
+## Phase 2 · Connectivity audit
+
+After installing annotation/requirements.txt run `python -m city.audit` from the repository root. This recreates [the map](outputs/network/connectivity.png), audit.json, restrictions.csv, edges.csv and transitions.csv in outputs/network. Edge numbers start at zero after the CSV header. Follow next_state to state to respect three restrictions that depend on the previous road. An edge with no outgoing transition ends a trip. Distances are metres. No speeds or traffic flows are assumed.
+
+The snapshot supports only_straight_on, no_right_turn and no_u_turn. Immediate reversals are suppressed everywhere, including dead ends. An only rule whose required exit leaves the graph stops travel on that approach. The largest strongly connected group contains 29,737 directed edges. Each can reach the others through permitted transitions. Cyan wins when opposite directions differ. Gold can include dead ends, clipped roads and one-way approaches. Red markers may overlap. These colours express connectivity only.
+
+Of 165 regional relations, 148 have matching paths. Nine via nodes fall outside the city. Inside, relations 13257234, 13257235, 17638292 and 17638301 cross the cut line. Relations 20203583–20203586 involve construction. Inspect these before extending coverage. The export models static rules in this snapshot and is unsuitable for navigation.
+
 ## Phase 2 · Road network
 
 Install annotation/requirements.txt and run `python -m city.network` from the repository root. Each row in outputs/network/edges.csv describes one direction between consecutive OSM points. Two-way streets appear twice. Match to_id to from_id to follow connected edges. Coordinates are WGS84 and length uses local metres. Only whole segments inside the city are retained, so boundary crossings can leave gaps. The export filters explicit private or prohibited access and skips unknown one-way values. It omits turn restrictions, conditional rules and demand. Use for inspection only. © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
