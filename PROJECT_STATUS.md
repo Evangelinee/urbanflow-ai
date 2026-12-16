@@ -1,3 +1,5 @@
+# Phase 5 · Weighted regression and constrained scenario comparison complete on synthetic data. Phases 4 and 5 await merge.
+
 # Phase 4 · 90 paired runs complete. Two off-site SUMO flags retained for review. Historical notes follow.
 
 ## Phase 3B · Awaiting review

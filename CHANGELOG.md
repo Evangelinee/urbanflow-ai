@@ -1,3 +1,5 @@
+# Phase 5 · Added seed-held-out validation and configurable parking constraints.
+
 # Phase 4 · Added paired lane occupancy experiments and collision flags.
 
 # Revised Phase 1 · 2026-12-16 · Proposed
