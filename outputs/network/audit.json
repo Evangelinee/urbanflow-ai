@@ -1,0 +1,13 @@
+{
+  "nodes": 21708,
+  "weak_components": 22,
+  "largest_weak_nodes": 21390,
+  "edges": 35658,
+  "states": 35661,
+  "transitions": 45816,
+  "strong_components": 5735,
+  "core_edges": 29737,
+  "terminal_states": 510,
+  "relations": 165,
+  "matched": 148
+}
