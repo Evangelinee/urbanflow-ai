@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 494" width="1040" height="494">
+<title>Parking before a road split and the mean peak queue in two SUMO scenarios</title>
+<rect width="1040" height="494" rx="20" fill="#0c1929"/>
+<text x="36" y="42" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#f3f7ff">A 12-second stop before the split</text>
+<text x="847" y="40" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b0c6db">SCHEMATIC</text>
+<path d="M0 137H1040 M715 154Q800 154 922 245" stroke="#34475c" stroke-width="60" fill="none"/>
+<path d="M0 173H720" stroke="#34475c" stroke-width="48"/>
+<path d="M0 150H745 M765 150H1040" stroke="#becbd8" stroke-width="2" stroke-dasharray="18 14"/>
+<g transform="translate(94 112)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#64e4ce"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<g transform="translate(372 112)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#64e4ce"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<g transform="translate(746 112)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#64e4ce"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<g transform="translate(122 157)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#e5effa"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<g transform="translate(202 157)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#e5effa"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<g transform="translate(282 157)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#e5effa"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<g transform="translate(362 157)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#e5effa"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<g transform="translate(442 157)"><rect x="2" y="4" width="67" height="32" rx="9" fill="#0b1622"/><rect width="67" height="32" rx="9" fill="#ffbd68"/><path d="M9 4h8v24H9z M43 4h10l4 24H43z" fill="#14263b"/><path d="M2 5v7m0 8v7" stroke="#ff674f" stroke-width="4"/></g>
+<text x="106" y="91" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#64e4ce">Through traffic</text>
+<text x="439" y="226" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#ffbd68">Stopped vehicle</text>
+<text x="35" y="287" font-family="DejaVu Sans, sans-serif" font-size="25" fill="#f3f7ff">Mean peak queue by parking location</text>
+<text x="36" y="318" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b0c6db">Average of each run’s longest single-lane queue, with equal weight per demand level</text>
+<text x="36" y="368" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#f3f7ff">60 m before split</text>
+<rect x="269" y="345" width="288.18" height="30" rx="5" fill="#64e4ce"/>
+<text x="570.177" y="368" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#64e4ce">32.0 m</text>
+<text x="36" y="426" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#f3f7ff">120 m before split</text>
+<rect x="269" y="403" width="540.35" height="30" rx="5" fill="#ffbd68"/>
+<text x="822.351" y="426" font-family="DejaVu Sans, sans-serif" font-size="21" fill="#ffbd68">60.0 m</text>
+<text x="36" y="473" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#b0c6db">SUMO  /  Synthetic arrivals  /  16 matched runs per location</text>
+</svg>
