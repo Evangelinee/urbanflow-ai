@@ -1,3 +1,7 @@
+## Phase 3 · SUMO pilot awaiting review
+
+Phase 2 merged via PR #5. Three deterministic synthetic runs completed 3,242 trips across six straight routes. All 24 tests passed locally. See README for assumptions and calibration gaps. Phase 4 pending approval.
+
 # Phase 2 · Directed road network
 
 Phase 1 merged. Phase 2 static network audited on feature/road-network. 21,708 nodes, 35,658 directed edges, 45,816 transitions and 22 undirected components. 148 of 165 regional restrictions matched. See README for exclusions. Review before merging or simulating. Earlier reports below are historical.
