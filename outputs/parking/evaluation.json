@@ -1,0 +1,74 @@
+{
+  "runs": 80,
+  "network": {
+    "mae": {
+      "approach_wait_s": 1.073299491057398,
+      "peak_queue_m": 27.593072486402235,
+      "hard_brakes": 16.51292934884763,
+      "short_ttc": 1.274303826124685
+    },
+    "weighted_mae": 0.21724899101938688
+  },
+  "training_cell_mean": {
+    "mae": {
+      "approach_wait_s": 1.0731143750000003,
+      "peak_queue_m": 28.4837,
+      "hard_brakes": 16.401249999999997,
+      "short_ttc": 1.2562499999999999
+    },
+    "weighted_mae": 0.21910567500000003
+  },
+  "cases": {
+    "A": {
+      "eligible": false,
+      "score": 0.8144273777777779,
+      "means": {
+        "approach_wait_s": 13.216606666666666,
+        "peak_queue_m": 10.217333333333334,
+        "hard_brakes": 52.77777777777778,
+        "short_ttc": 2.1999999999999997
+      }
+    },
+    "B": {
+      "eligible": true,
+      "score": 0.9338353111111111,
+      "means": {
+        "approach_wait_s": 13.205518888888887,
+        "peak_queue_m": 32.019666666666666,
+        "hard_brakes": 65.05555555555556,
+        "short_ttc": 2.466666666666667
+      }
+    },
+    "C": {
+      "eligible": false,
+      "score": 0.9280366888888889,
+      "means": {
+        "approach_wait_s": 13.150592222222224,
+        "peak_queue_m": 27.337666666666667,
+        "hard_brakes": 66.33333333333333,
+        "short_ttc": 2.733333333333334
+      }
+    },
+    "D": {
+      "eligible": false,
+      "score": 0.8922293333333334,
+      "means": {
+        "approach_wait_s": 13.174572222222222,
+        "peak_queue_m": 14.845111111111112,
+        "hard_brakes": 67.51111111111112,
+        "short_ttc": 2.5333333333333337
+      }
+    },
+    "E": {
+      "eligible": true,
+      "score": 1.0116713555555554,
+      "means": {
+        "approach_wait_s": 13.204414444444446,
+        "peak_queue_m": 60.039,
+        "hard_brakes": 63.511111111111106,
+        "short_ttc": 2.466666666666667
+      }
+    }
+  },
+  "choice": "B"
+}

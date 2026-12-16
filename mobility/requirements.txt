@@ -1,0 +1,3 @@
+-r ../annotation/requirements.txt
+-r ../pilot/requirements.txt
+numpy==2.3.5

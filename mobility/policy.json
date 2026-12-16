@@ -1,0 +1,6 @@
+{
+  "minimum_setback_m": 50,
+  "required_occupancy_s": 12,
+  "weights": {"approach_wait_s": 0.4, "peak_queue_m": 0.3, "hard_brakes": 0.2, "short_ttc": 0.1},
+  "scales": {"approach_wait_s": 10, "peak_queue_m": 100, "hard_brakes": 50, "short_ttc": 5}
+}
