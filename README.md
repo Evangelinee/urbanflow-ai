@@ -1,3 +1,19 @@
+## Phase 3B · Fujairah Mall traffic visualization
+
+Use the Phase 3 setup below with FFmpeg (libx264) and DejaVu Sans. From the project root run
+
+```sh
+python -m pilot.scenarios
+python -m pilot.visual
+python -m unittest
+```
+
+[Scenario results](outputs/traffic/comparison.csv) and [stop density](outputs/traffic/queues.png) are included. Regenerate outputs/traffic/Fujairah_SUMO.mp4 locally. The video shows high demand seed 43 from seconds 450–540 at 5×. Half-second SUMO positions are interpolated for 30 fps. Lights follow the fixed program, and E89 vehicles disappear under F19. The view excludes some approach traffic.
+
+Three scenarios scale synthetic arrivals by 0.5, 1 and 1.7. Each uses seeds 17, 29 and 43. The six original paths gain two slip-road movements (120 vehicles/hour each) and a westbound approach to mall service way 502489879 (90/hour, assumed one lane and 20 km/h). The western approach way 810250206 uses lanes centred on its mapped line to avoid an oversized inferred split. Lane placement is approximate. No parking search, individual bay use, pedestrian interactions or field calibration. Random streams are now separate by movement so the medium scenario differs from Phase 3A.
+
+Trips include clearance. Waiting is mean SUMO waitingTime per completed trip. The peak lane queue is the largest single SUMO lane queue in metres including clearance, which can omit spillback onto upstream links. Stopped counts use speeds under 0.1 m/s across the network during the first 900 seconds. Each map cell sums stopped vehicle-seconds divided by three over those same intervals. XML files in outputs/traffic are overwritten for each run. The last configuration replays high demand seed 43.
+
 ## Phase 3 · Fujairah Mall SUMO pilot
 
 [Waiting chart](outputs/pilot/waiting.png) · [Seed results](outputs/pilot/results.csv)

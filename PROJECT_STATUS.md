@@ -1,3 +1,7 @@
+## Phase 3B · Awaiting review
+
+Phase 3A merged via #6. Nine SUMO runs completed 10,706 synthetic trips. 25 local tests passed. Visualization and queue comparison are ready. Field observations and parking scenarios remain pending.
+
 ## Phase 3 · SUMO pilot awaiting review
 
 Phase 2 merged via PR #5. Three deterministic synthetic runs completed 3,242 trips across six straight routes. All 24 tests passed locally. See README for assumptions and calibration gaps. Phase 4 pending approval.
