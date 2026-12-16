@@ -1,3 +1,25 @@
+## Phase 3 · Fujairah Mall SUMO pilot
+
+[Waiting chart](outputs/pilot/waiting.png) · [Seed results](outputs/pilot/results.csv)
+
+From the repository root on Linux with Python 3.12 and DejaVu Sans installed, run
+
+```sh
+python -m pip install -r annotation/requirements.txt -r pilot/requirements.txt
+python -m pilot.run
+python -m unittest
+```
+
+Replay the final seed with `sumo-gui -c outputs/pilot/mall.sumocfg` on a desktop with SUMO 1.29.0. The configuration needs cars.rou.xml and mall.net.xml in the same folder. In Colab prefix shell commands with ! and use the headless run. Tested locally only.
+
+The six ordered paths in pilot/run.py use OSM way IDs, lane tags, projected geometry and Phase 2 directed segments. Splits occur at shared nodes and four mapped signal points. Only straight movements are connected. E89 goes under F19 and shares just the outer entry and exit nodes with surface routes. SUMO infers lane connections and internal priorities. F19 has mapped 60 km/h limits. Assumed missing speeds are 80 km/h on the tunnel corridor and 50 on the frontage roads.
+
+This is an uncalibrated experiment. No field counts or signal plans were supplied. Each direction receives independent exponential arrival gaps for 900 seconds at 900 cars/hour on the bypass and 600 on each other approach. Seeds 17, 29 and 43 start empty. Default SUMO passenger vehicles have up to 900 extra seconds to clear. The step is 0.5 seconds. A hypothetical 90-second cycle gives 36 seconds green, 3 yellow and 51 red with perpendicular approaches offset by 45 seconds. Turns, pedestrians, parking manoeuvres and mall access demand are excluded.
+
+The runner rejects unexpected connections, missing trips and reported collisions, with teleportation disabled. Per-seed means cover travel duration, stopped time, time lost against desired speed and departure delay. Chart means weight each seed by completed trips. Detailed XML is replaced per seed. Only the final replay and aggregate results are committed. Collect approach counts, observed travel times, turn shares and signal phases before drawing conclusions about real congestion or safety.
+
+Road data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL.
+
 ## Phase 2 · Connectivity audit
 
 After installing annotation/requirements.txt run `python -m city.audit` from the repository root. This recreates [the map](outputs/network/connectivity.png), audit.json, restrictions.csv, edges.csv and transitions.csv in outputs/network. Edge numbers start at zero after the CSV header. Follow next_state to state to respect three restrictions that depend on the previous road. An edge with no outgoing transition ends a trip. Distances are metres. No speeds or traffic flows are assumed.
