@@ -32,7 +32,7 @@ def write(root, name):
     ET.ElementTree(root).write(OUT/name, encoding='utf-8')
 
 
-def build(paths=ROUTES):
+def build(paths=ROUTES, extra_lane=False):
     OUT.mkdir(parents=True,exist_ok=True)
     nodes, ways, rels = load()
     allowed = {(w,a,b) for w,_,a,b,*_ in edges()}
@@ -66,7 +66,7 @@ def build(paths=ROUTES):
                 shape = ' '.join('%f,%f'%local(*nodes[j][2:]) for j in ids[a:b+1])
                 ET.SubElement(roads,'edge',id=eid,to=str(ids[b]),shape=shape,
                               spreadType="center" if w==810250206 and "right_S" in paths else "right",
-                              numLanes=tags.get('lanes','1'),speed=str(float(tags.get('maxspeed',20 if tags['highway']=='service' else 80 if name.startswith('tunnel') else 50))/3.6),
+                              numLanes="3" if extra_lane and w==810250206 else tags.get('lanes','1'),speed=str(float(tags.get('maxspeed',20 if tags['highway']=='service' else 80 if name.startswith('tunnel') else 50))/3.6),
                               **{'from':str(ids[a])})
         for u,v in zip(route,route[1:]):
             if (u,v) in turns: continue
